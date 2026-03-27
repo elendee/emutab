@@ -1229,6 +1229,12 @@ if( window.innerWidth > 800 ){
 	c.innerText =  'localhost/clients'
 	c.href = config.CLIENT_LINK || 'http://localhost/clients'
 	clients.append( c )
+	clients.append( lib.b('br') )
+	const adm = lib.b('a')
+	adm.innerText =  'localhost/adminer'
+	adm.href = config.CLIENT_LINK || 'http://localhost/adminer'
+	clients.append( adm )
+	clients.append( lib.b('br') )
 	init_option_panel.append( clients )
 
 	init_option_panel.append( lib.b('div', false, 'divider'))
