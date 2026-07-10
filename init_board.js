@@ -573,6 +573,8 @@ const set_active = event => { // private or public
 
 		}
 
+		scratch.scrollTop = 0
+
 		scratch.focus()
 
 		render_colors( board )
