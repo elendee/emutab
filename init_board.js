@@ -573,9 +573,11 @@ const set_active = event => { // private or public
 
 		}
 
-		scratch.scrollTop = 0
-
 		scratch.focus()
+
+		setTimeout(() => {
+			scratch.scrollTop = 0
+		}, 300 )
 
 		render_colors( board )
 
