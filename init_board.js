@@ -104,24 +104,12 @@ class Board {
 		is_lock.addEventListener('click', set_locked )
 		this.tab.prepend( is_lock )
 
-		// const is_priv = this.is_priv = document.createElement('div')
-		// is_priv.classList.add('tab-toggle', 'private')
-		// is_priv.innerHTML = '<img src="/resource/media/eye.svg">'
-		// is_priv.addEventListener('click', set_public )
-		// this.tab.prepend( is_priv )
-		// const is_lock = this.is_lock = document.createElement('div')
-		// is_lock.classList.add('tab-toggle', 'public')
-		// // is_lock.innerHTML = '<img src="/resource/media/pencil.png">'
-		// is_lock.innerHTML = '<img src="/resource/media/lock.png">'
-		// is_lock.addEventListener('click', set_locked )
-		// this.tab.prepend( is_lock )
 	}
 	build_arrow( dir ){
 		const wrapper = document.createElement('div')
 		wrapper.innerHTML = ( dir ? '&uarr;' : '&darr;' )
 		wrapper.setAttribute('data-dir', dir )
 		wrapper.classList.add('dir-arrow', ( dir ? 'up' : 'down') )
-		// wrapper.addEventListener('click', move_tab )
 		wrapper.addEventListener('mousedown', start_drag )
 		return wrapper
 	}
@@ -394,6 +382,10 @@ let initialized_boards = false // the main init bool
 let init_loop
 
 scratch.addEventListener('click', (e) => {
+
+	if( window.socket == 'awaiting'){
+		window.socket = WS.init()
+	}
 
 	update_line(e)
 
@@ -1210,7 +1202,7 @@ const pong = event => {
 
 
 
-const socket = window.socket = WS.init()
+const socket = window.socket = 'awaiting'
 
 
 
